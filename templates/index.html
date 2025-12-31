@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Subjects</title>
+</head>
+
+<body>
+
+<h2>Welcome</h2>
+
+<h3>Select a Subject</h3>
+
+<ul>
+    {% for subject in subjects %}
+        <li>
+            <a href="/exams/{{ subject._id }}">
+                {{ subject.name }}
+            </a>
+        </li>
+    {% endfor %}
+</ul>
+
+<hr>
+
+<h3>Search Result by Exam ID</h3>
+<form method="POST" action="/search">
+    <input type="text" name="exam_uid" placeholder="Enter Exam ID" required>
+    <button type="submit">Search</button>
+</form>
+<br>
+<a href="/logout">Logout</a>
+</body>
+</html>

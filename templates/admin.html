@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel</title>
+</head>
+<body>
+    <h2>Admin Dashboard</h2>
+
+    <h3>Create Subject</h3>
+    <form method="POST">
+        <input type="text" name="subject" placeholder="Subject Name" required>
+        <button type="submit">Create Subject</button>
+    </form>
+
+    <hr>
+    <h3>Existing Subjects</h3>
+    <ul>
+        {% for subject in mongo.db.subjects.find() %}
+            <li>{{ subject.name }}</li>
+        {% else %}
+            <li>No subjects found</li>
+        {% endfor %}
+    </ul>
+
+    <br>
+    <a href="/">Back to Login</a>
+</body>
+</html>

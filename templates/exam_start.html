@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{{ exam.name }}</title>
+    <script>
+        var examTime = {{ exam.time | default(30) }};
+    </script>
+    <script src="{{ url_for('static', filename='timer.js') }}"></script>
+</head>
+<body>
+    <h2>{{ exam.name }}</h2>
+    <p id="timer"></p>
+    <form id="examForm" method="POST" action="/submit_exam/{{ exam._id|string }}">
+        {% for q in questions %}
+            <div>
+                <p>{{ loop.index }}. {{ q.question }}</p>
+                {% for opt in q.options %}
+                    <input type="radio" name="{{ q._id|string }}" value="{{ opt }}" required> {{ opt }}<br>
+                {% endfor %}
+            </div>
+            <hr>
+        {% endfor %}
+        <button type="submit">Submit Exam</button>
+    </form>
+</body>
+</html>

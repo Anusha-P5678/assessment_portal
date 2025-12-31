@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Exams</title>
+</head>
+
+<body>
+    <h2>Available Exams</h2>
+
+    <ul>
+        {% for exam in exams %}
+            <li>
+                <a href="/start_exam/{{ exam._id }}">
+                    {{ exam.name }} ({{ exam.total_questions }} questions)
+                </a>
+            </li>
+        {% else %}
+            <li>No exams available today.</li>
+        {% endfor %}
+    </ul>
+
+    <br>
+    <a href="/index">Back to Subjects</a>
+</body>
+</html>

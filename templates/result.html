@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Exam Result</title>
+</head>
+
+<body>
+<h2>Exam Submitted</h2>
+
+{% if score is defined and exam_uid is defined %}
+    <p><strong>Your score:</strong> {{ score }}</p>
+    <p><strong>Exam ID:</strong> {{ exam_uid }}</p>
+
+{% elif result %}
+    <p><strong>Your score:</strong> {{ result.score }}</p>
+    <p><strong>Exam ID:</strong> {{ result.exam_uid }}</p>
+
+{% else %}
+    <p>No result found for this Exam ID.</p>
+{% endif %}
+<br>
+<a href="{{ url_for('index') }}">Back to Home</a>
+</body>
+</html>
